@@ -27,4 +27,6 @@ assets/img/         Logo y fotos de producto
 
 ## Publicar con GitHub Pages
 
+Dominio propio: **swanettebeauty.store** (definido en el archivo `CNAME`; no lo borres).
+
 En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**, rama `main`, carpeta `/ (root)`.
