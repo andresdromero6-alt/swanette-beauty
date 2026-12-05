@@ -201,7 +201,7 @@ svg { fill: currentColor; }
 /* Medallón del logo: collar de perlas que gira */
 .medal {
   position: relative; width: clamp(230px, 38vmin, 360px); aspect-ratio: 1;
-  display: grid; place-items: center; margin-bottom: 2.2rem;
+  display: grid; place-items: center; margin-bottom: 1.4rem;
 }
 .medal__logo {
   width: 78%; height: auto; border-radius: 50%;
@@ -223,11 +223,12 @@ svg { fill: currentColor; }
 .medal__spark.s3 { top: 44%; right: -5%; width: 16px; height: 16px; animation-delay: -1.5s; }
 
 .hero__title {
-  font-family: var(--display); font-style: italic; font-weight: 500;
-  font-size: clamp(2.5rem, 7.2vw, 5.2rem); line-height: 1.02; letter-spacing: -.015em;
-  color: var(--wine); max-width: 13ch; text-wrap: balance;
+  font-family: var(--script); font-weight: 400;
+  font-size: clamp(3.5rem, 13.5vw, 8.5rem); line-height: 1.05;
+  color: var(--wine); text-wrap: balance;
+  text-shadow: 0 2px 0 rgba(255, 250, 248, .9), 0 10px 26px rgba(232, 137, 170, .45);
 }
-.hero__lead { margin-top: 1.3rem; max-width: 46ch; font-size: 1.12rem; text-wrap: pretty; }
+.hero__lead { margin-top: .9rem; max-width: 46ch; font-size: 1.12rem; text-wrap: pretty; }
 .hero__cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 
 /* entrada de la portada, coordinada con el telón */
@@ -256,12 +257,16 @@ svg { fill: currentColor; }
 
 /* ---------- Encabezados de sección ---------- */
 .heading { text-align: center; margin: 0 auto 3.5rem; }
-.heading__script { font-family: var(--script); font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; color: var(--rose); margin-bottom: -.08em; }
 .heading h2 {
   font-family: var(--display); font-weight: 500; font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.05;
   letter-spacing: -.01em; color: var(--wine);
 }
+.heading h2.heading__script {
+  font-family: var(--script); font-weight: 400; letter-spacing: 0;
+  font-size: clamp(4rem, 12vw, 7.5rem); line-height: 1.05; color: var(--raspberry);
+}
 .heading h2 + p { margin-top: .9rem; }
+.heading h2.heading__script + p { margin-top: .3rem; }
 
 /* ---------- Colección ---------- */
 .collection { position: relative; z-index: 2; width: var(--wrap); margin: 0 auto; padding: 7rem 0 3rem; }
