@@ -21,7 +21,8 @@ assets/img/         Logo y fotos de producto
 
 ## Cómo editar
 
-- **Agregar o cambiar un producto:** en `index.html`, duplica un bloque `<article class="product">` y cambia `data-id` (único), `data-name`, `data-price` (sin puntos, por ejemplo `28000`), la foto, los textos y el precio visible.
+- **Agregar o cambiar un producto:** en `index.html`, duplica un bloque `<article class="product">` y cambia `data-id` (único), `data-name`, `data-stock` (unidades disponibles), `data-price` (sin puntos, por ejemplo `28000`), la foto, los textos y el precio visible.
+- **Actualizar las unidades disponibles:** cambia el número de `data-stock` del producto en `index.html`. Con `0` aparece como «Agotado» y no se puede agregar al pedido; nadie puede pedir más unidades de las disponibles.
 - **Cambiar el WhatsApp:** edita `WHATSAPP` en `js/main.js` y los enlaces `wa.me` de `index.html`.
 - **Colores y fuentes:** variables al inicio de `css/styles.css`.
 

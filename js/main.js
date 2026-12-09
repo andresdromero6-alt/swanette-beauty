@@ -148,6 +148,9 @@
     id: el.dataset.id,
     name: el.dataset.name,
     price: +el.dataset.price,
+    stock: Math.max(0, parseInt(el.dataset.stock, 10) || 0), // unidades disponibles: se cambia en data-stock de index.html
+    el,
+    stockLabel: $('.product__stock', el),
     img: $('img', el).getAttribute('src'),
     button: $('.add', el),
   }));
@@ -156,7 +159,7 @@
   let order = {};
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-    for (const id in saved) if (byId[id] && saved[id] > 0) order[id] = Math.min(99, saved[id] | 0);
+    for (const id in saved) if (byId[id] && byId[id].stock > 0 && saved[id] > 0) order[id] = Math.min(byId[id].stock, saved[id] | 0);
   } catch (_) { /* sin almacenamiento: el pedido vive solo en esta visita */ }
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(order)); } catch (_) {} };
 
@@ -189,8 +192,18 @@
 
     products.forEach((p) => {
       const q = order[p.id] || 0;
-      p.button.textContent = q ? `Agregar otro (llevas ${q})` : 'Agregar a mi pedido';
+      const full = q >= p.stock;
+      p.button.disabled = full;
+      p.button.textContent = p.stock === 0 ? 'Agotado'
+        : full ? (p.stock === 1 ? 'Ya está en tu pedido' : `Ya llevas las ${p.stock} disponibles`)
+        : q ? `Agregar otro (llevas ${q})` : 'Agregar a mi pedido';
       p.button.classList.toggle('is-added', q > 0);
+      p.el.classList.toggle('is-out', p.stock === 0);
+      if (p.stockLabel) {
+        p.stockLabel.textContent = p.stock === 0 ? 'Agotado' : p.stock === 1 ? '1 disponible' : `${p.stock} disponibles`;
+        p.stockLabel.classList.toggle('is-out', p.stock === 0);
+        p.stockLabel.classList.toggle('is-last', p.stock === 1);
+      }
     });
 
     empty.hidden = units > 0;
@@ -204,7 +217,7 @@
         <span class="qty">
           <button type="button" data-act="less" aria-label="Quitar una unidad de ${p.name}">−</button>
           <span aria-label="Cantidad">${order[id]}</span>
-          <button type="button" data-act="more" aria-label="Agregar una unidad de ${p.name}">+</button>
+          <button type="button" data-act="more" aria-label="Agregar una unidad de ${p.name}"${order[id] >= p.stock ? ' disabled' : ''}>+</button>
         </span>
         <button class="item__remove" type="button" data-act="remove">Quitar</button>
       </li>`;
@@ -218,7 +231,8 @@
 
   products.forEach((p) => {
     p.button.addEventListener('click', () => {
-      order[p.id] = Math.min(99, (order[p.id] || 0) + 1);
+      if ((order[p.id] || 0) >= p.stock) return;
+      order[p.id] = (order[p.id] || 0) + 1;
       save();
       render(p.id);
       burst(p.button);
@@ -234,7 +248,7 @@
     if (!btn) return;
     const id = btn.closest('.item').dataset.id;
     const act = btn.dataset.act;
-    if (act === 'more') order[id] = Math.min(99, order[id] + 1);
+    if (act === 'more') order[id] = Math.min(byId[id].stock, order[id] + 1);
     if (act === 'less') order[id] -= 1;
     if (act === 'remove' || order[id] <= 0) delete order[id];
     save();
